@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jelsa Media: websites for local businesses</title>
+<meta name="claude:search" content="One-page business site for Jelsa Media, a small web studio that builds fast, clear websites for local businesses in the Netherlands. It explains the offer, shows a before-and-after website comparison, lists what is included, and has a contact link. Clean blue and white design with a dark mode.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef2f8; --surface:#ffffff; --ink:#0e1b33; --muted:#4a5a78; --line:#cfd8e6;
+  --accent:#2447e8; --accent-ink:#ffffff; --pop:#ffd23f;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b1322; --surface:#121d33; --ink:#e8edf7; --muted:#9db0d0; --line:#26354f;
+    --accent:#7f9dff; --accent-ink:#0b1322; --pop:#ffd23f; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b1322; --surface:#121d33; --ink:#e8edf7; --muted:#9db0d0; --line:#26354f;
+  --accent:#7f9dff; --accent-ink:#0b1322; --pop:#ffd23f; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.08;margin:0;letter-spacing:-.02em}
+a{color:inherit}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.25rem}
+header{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 0}
+.logo{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;font-size:1.25rem;text-decoration:none}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);padding:.8rem 1.3rem;border-radius:.6rem;font-weight:700;text-decoration:none}
+.btn:hover{filter:brightness(1.1)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.hero{padding:2.5rem 0 3.5rem;display:grid;gap:2.5rem}
+.hero h1{font-size:clamp(2.4rem,8vw,4.6rem);font-weight:800;max-width:14ch}
+.hero p.lead{font-size:1.2rem;color:var(--muted);max-width:34rem;margin:1.25rem 0 1.75rem}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem}
+@media(min-width:60rem){.hero{grid-template-columns:1.1fr 1fr;align-items:center}}
+
+/* before / after demo */
+.compare{display:grid;gap:1rem;grid-template-columns:1fr 1fr}
+.win{border:1px solid var(--line);border-radius:.7rem;overflow:hidden;background:var(--surface);font-size:.78rem;box-shadow:0 12px 30px -18px rgba(14,27,51,.45)}
+.bar{display:flex;gap:.3rem;padding:.45rem .6rem;border-bottom:1px solid var(--line);background:var(--bg)}
+.bar i{width:.5rem;height:.5rem;border-radius:50%;background:var(--line)}
+.cap{padding:.5rem .7rem;font-weight:700;font-size:.8rem;border-top:1px solid var(--line)}
+.old{padding:.7rem;font-family:"Times New Roman",serif;background:#f4f0b8;color:#222;min-height:11rem}
+.old b{color:#c00000}.old u{color:#0000ee}
+.old .marq{background:#0000cc;color:#fff;padding:.15rem .3rem;margin-bottom:.4rem;font-size:.72rem}
+.new{padding:.8rem;min-height:11rem;display:grid;align-content:start;gap:.5rem}
+.new h4{margin:0;font:800 1rem/1.1 "Bricolage Grotesque",system-ui,sans-serif;color:var(--ink)}
+.new p{margin:0;color:var(--muted);font-size:.74rem;line-height:1.35}
+.new .call{background:var(--accent);color:var(--accent-ink);padding:.4rem .6rem;border-radius:.4rem;font-weight:700;justify-self:start;font-size:.74rem}
+.new .row{display:flex;gap:.3rem}.new .row span{flex:1;height:2rem;border-radius:.3rem;background:var(--bg);border:1px solid var(--line)}
+
+section{padding:3.5rem 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(1.8rem,5vw,2.6rem);font-weight:800;margin-bottom:1.5rem;max-width:20ch}
+.grid{display:grid;gap:1.25rem}
+@media(min-width:48rem){.grid.two{grid-template-columns:1fr 1fr}.grid.three{grid-template-columns:repeat(3,1fr)}}
+.item h3{font-size:1.2rem;font-weight:700;margin-bottom:.4rem}
+.item p{margin:0;color:var(--muted)}
+.steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;gap:1.25rem;max-width:40rem}
+.steps li{counter-increment:s;display:grid;grid-template-columns:2.6rem 1fr;gap:1rem;align-items:start}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:50%;background:var(--pop);color:#0e1b33;font:800 1.1rem "Bricolage Grotesque",system-ui,sans-serif}
+.steps h3{font-size:1.15rem;margin-bottom:.2rem}.steps p{margin:0;color:var(--muted)}
+.slot{border:2px dashed var(--line);border-radius:.8rem;padding:1.5rem;color:var(--muted);max-width:40rem}
+.slot strong{color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--muted);font-size:.95rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+@media(prefers-reduced-motion:no-preference){.btn{transition:filter .15s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="#top">Jelsa Media</a>
+    <a class="btn ghost" href="#contact">Get in touch</a>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <h1>Websites that make it easy to call you.</h1>
+        <p class="lead">I build fast, clear websites for local businesses, so the people who find you online become customers instead of leaving after five seconds.</p>
+        <div class="cta">
+          <a class="btn" href="#contact">Ask for a free redesign preview</a>
+          <a class="btn ghost" href="#included">See what you get</a>
+        </div>
+      </div>
+
+      <div class="compare" aria-label="Example of an outdated website next to a clear one">
+        <div class="win">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <div class="old">
+            <div class="marq">WELCOME TO OUR WEBSITE!!!</div>
+            <b>Best prices in town</b><br>
+            <u>Click here</u> for more info. Call us maybe. <u>Contact</u> <u>About</u> <u>Gallery</u> <u>Links</u>
+          </div>
+          <div class="cap">Before: hard to read, no clear next step</div>
+        </div>
+        <div class="win">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <div class="new">
+            <h4>Emergency plumber in Leiden</h4>
+            <p>Open today until 20:00. Most call-outs within the hour.</p>
+            <span class="call">Call now</span>
+            <div class="row"><span></span><span></span><span></span></div>
+          </div>
+          <div class="cap">After: one clear message, one clear action</div>
+        </div>
+      </div>
+    </div>
+
+    <section id="included">
+      <h2>What you get</h2>
+      <div class="grid two">
+        <div class="item"><h3>A design that builds trust</h3><p>Clean layout, your real photos, your reviews and prices up front, so visitors know within seconds that you’re the right choice.</p></div>
+        <div class="item"><h3>Works on every phone</h3><p>Most people look you up on their phone. Your site loads fast and is easy to use with one thumb.</p></div>
+        <div class="item"><h3>Found on Google</h3><p>Proper page titles, descriptions and local search basics, so people nearby can find you.</p></div>
+        <div class="item"><h3>Hosting and small updates</h3><p>I keep the site online and change opening hours, prices or photos when you ask. You don’t have to touch anything technical.</p></div>
+      </div>
+    </section>
+
+    <section id="how">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><div><h3>You tell me about your business</h3><p>A short chat about what you do, who your customers are and what you want people to do on the site.</p></div></li>
+        <li><div><h3>I build a first version</h3><p>You see a working draft, not a plan. You tell me what to change.</p></div></li>
+        <li><div><h3>We launch it</h3><p>The site goes live on your own domain, and I stay available for updates.</p></div></li>
+      </ol>
+    </section>
+
+    <section id="work">
+      <h2>Work</h2>
+      <div class="slot"><strong>The first projects are being built now.</strong> I’m offering a reduced price to my first few clients in exchange for an honest testimonial. Want to be one of them? Send me a message.</div>
+    </section>
+
+    <section id="contact">
+      <h2>Let’s look at your website</h2>
+      <p style="color:var(--muted);max-width:34rem;margin:0 0 1.5rem">Send me the address of your current site and I’ll tell you, for free, the three things I’d fix first.</p>
+      <a class="btn" href="mailto:YOUR-EMAIL@example.com?subject=Website%20for%20my%20business">Email me</a>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>Jelsa Media, web design for local businesses</span>
+    <span>The Netherlands</span>
+  </div>
+</footer>
+</body>
+</html>
