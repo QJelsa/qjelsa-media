@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Jelsa Media: websites for local businesses</title>
-<meta name="claude:search" content="One-page business site for Jelsa Media, a small web studio that builds fast, clear websites for local businesses in the Netherlands. It explains the offer, shows a before-and-after website comparison, lists what is included, and has a contact link. Clean blue and white design with a dark mode.">
+<meta name="claude:search" content="One-page business site for Jelsa Media, a small web studio that builds fast, clear websites for local businesses in the Netherlands. It explains the offer, shows a before-and-after website comparison, lists what is included, explains the process, and has an about section, a short FAQ and a contact link. Clean blue and white design with a dark mode.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,6 +29,7 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.08;margin:0;letter-spacing:-.02em}
 a{color:inherit}
@@ -74,7 +75,26 @@ section h2{font-size:clamp(1.8rem,5vw,2.6rem);font-weight:800;margin-bottom:1.5r
 .slot strong{color:var(--ink)}
 footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--muted);font-size:.95rem}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
-@media(prefers-reduced-motion:no-preference){.btn{transition:filter .15s}}
+.about p{max-width:36rem;margin:0 0 1rem;color:var(--muted)}
+.about p:first-of-type{color:var(--ink);font-size:1.2rem}
+details{border-top:1px solid var(--line);padding:1rem 0;max-width:40rem}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem;font:700 1.1rem "Bricolage Grotesque",system-ui,sans-serif}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.5rem;line-height:1}
+summary:focus-visible{outline:3px solid var(--pop);outline-offset:4px}
+details p{margin:.75rem 0 0;color:var(--muted)}
+@media(prefers-reduced-motion:no-preference){
+.btn{transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 20px -10px var(--accent)}
+.btn:active{transform:translateY(0);box-shadow:none}
+summary::after{transition:transform .2s ease}
+details[open] summary::after{transform:rotate(45deg)}
+details[open] p{animation:fade .25s ease-out}
+.compare .win:nth-child(2){animation:rise .7s .25s both ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+}
 </style>
 </head>
 <body>
@@ -137,15 +157,32 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
       </ol>
     </section>
 
+    <section id="about" class="about">
+      <h2>About Jelsa Media</h2>
+      <p>Jelsa Media is a one-person studio, so you talk directly to the person building your website.</p>
+      <p>I focus on local businesses because a good website matters most for them: when someone nearby searches for what you do, your site decides whether they call you or the next company.</p>
+      <p>I’m just starting out, which is why my first clients get a reduced price and my full attention.</p>
+    </section>
+
     <section id="work">
       <h2>Work</h2>
       <div class="slot"><strong>The first projects are being built now.</strong> I’m offering a reduced price to my first few clients in exchange for an honest testimonial. Want to be one of them? Send me a message.</div>
+    </section>
+
+    <section id="faq">
+      <h2>Questions you might have</h2>
+      <details><summary>How much does a website cost?</summary><p>It depends on the number of pages and features. Tell me what you need and I’ll give you a fixed price before I start, so there are no surprises.</p></details>
+      <details><summary>How long does it take?</summary><p>For a small site, you can usually expect a first draft within about a week of us talking, depending on how quickly I get your photos and text.</p></details>
+      <details><summary>What do I need to provide?</summary><p>Your logo if you have one, a few photos, your opening hours, prices and any customer reviews. If you don’t have text, I can write a first version for you to approve.</p></details>
+      <details><summary>Who owns the domain and the website?</summary><p>You do. The domain is registered in your name, and you can take your website elsewhere whenever you want.</p></details>
+      <details><summary>What happens after the site is live?</summary><p>I can keep it online and make small changes like new opening hours or prices for a low monthly fee, so you never have to deal with anything technical.</p></details>
     </section>
 
     <section id="contact">
       <h2>Let’s look at your website</h2>
       <p style="color:var(--muted);max-width:34rem;margin:0 0 1.5rem">Send me the address of your current site and I’ll tell you, for free, the three things I’d fix first.</p>
       <a class="btn" href="mailto:quintenjelsa12@gmail.com?subject=Website%20for%20my%20business">Email me</a>
+      <p style="color:var(--muted);margin:1rem 0 0">Or write to <strong style="color:var(--ink)">quintenjelsa12@gmail.com</strong></p>
     </section>
   </main>
 </div>
